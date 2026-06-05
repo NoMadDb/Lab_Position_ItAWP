@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная №10 - Вариант 6: Таблицы</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<header class="fixed-header">
+    <div class="header-container">
+        <h1>📊 HTML & CSS Лабораторная №10</h1>
+        <p>Вариант 6 | Страница о таблицах | Позиционирование + колонки</p>
+    </div>
+</header>
+
+<div class="main-wrapper">
+    <div class="content-container">
+        <div class="absolute-badge">position: absolute</div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">Тег &lt;a&gt;</a></li>
+                <li><a href="page2.html" style="background: #e67e22;">📊 Таблицы</a></li>
+            </ul>
+        </nav>
+
+        <div class="page-content">
+            <h1 class="page-title">HTML Таблицы: верстка и позиционирование</h1>
+
+            <div class="four-columns-section">
+                <div class="columns-grid">
+                    <div class="column-card">
+                        <h3>История</h3>
+                        <p>Таблицы были первым способом раскладки страниц. Они создают модульную сетку, ячейки выравниваются строго по строкам и столбцам. В 90-х годах таблицы использовались повсеместно для построения сложных макетов.</p>
+                    </div>
+                    <div class="column-card">
+                        <h3>Достоинства</h3>
+                        <p>Простота создания "резиновых" сайтов. Ячейки автоматически выравниваются. Подходят для отображения табличных данных: прайс-листов, расписаний, статистики. Хорошая поддержка старыми браузерами.</p>
+                    </div>
+                    <div class="column-card">
+                        <h3>Недостатки</h3>
+                        <p>Жёсткость структуры, плохая адаптивность на мобильных устройствах. Не могут обрезать длинный текст как flex/grid. Избыточный код для вёрстки макетов, сложность поддержки.</p>
+                    </div>
+                    <div class="column-card">
+                        <h3>CSS для таблиц</h3>
+                        <p><code>border-collapse</code> — объединение границ, <code>border-spacing</code> — расстояние между ячейками, <code>empty-cells</code> — отображение пустых ячеек, <code>caption-side</code> — положение заголовка.</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="figure-container">
+                <figure class="float-right-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150' viewBox='0 0 220 150'%3E%3Crect width='220' height='150' fill='%239b59b6'/%3E%3Ctext x='55' y='70' fill='white' font-size='20' font-weight='bold'%3ETABLE%3C/text%3E%3Ctext x='40' y='105' fill='white' font-size='13'%3Etable-layout%3C/text%3E%3Ctext x='45' y='130' fill='%23ffcc99' font-size='11'%3Eborder-collapse%3C/text%3E%3C/svg%3E"
+                         alt="Таблица CSS">
+                    <figcaption>Рис. 1 — Схема HTML таблицы (обтекание справа)</figcaption>
+                </figure>
+                <p><strong>Обтекание изображения справа (по обновлённому варианту 6).</strong> В CSS существуют два подхода к таблицам: <code>table-layout: fixed</code> и <code>auto</code>. При фиксированной раскладке ширина колонок задаётся явно, переполнение управляется через <code>overflow</code>. При автоматической — ширина зависит от содержимого, и свойство overflow не действует. Таблицы исторически были инструментом вёрстки, но сегодня их используют только для отображения табличных данных.</p>
+                <p>Свойства <code>border-collapse</code>, <code>border-spacing</code> и <code>empty-cells</code> управляют внешним видом. Современные сайты строятся на flexbox и grid, однако знание таблиц необходимо для работы с календарями, прайс-листами и статистикой. Атрибут <code>colspan</code> объединяет ячейки по горизонтали, <code>rowspan</code> — по вертикали.</p>
+                <p>Для адаптивности таблиц на мобильных устройствах используют горизонтальную прокрутку (<code>overflow-x: auto</code>) или преобразование в блоки. Свойство <code>table-layout: fixed</code> ускоряет рендеринг больших таблиц, так как браузеру не нужно вычислять ширину ячеек по содержимому. Это особенно полезно при работе с большими объёмами данных.</p>
+                <div class="clearfix"></div>
+            </div>
+
+            <h3 style="margin-top: 20px;">Пример: table-layout: fixed vs auto</h3>
+            
+            <div class="table-demo-container">
+                <div class="demo-card">
+                    <h4>🔹 table-layout: fixed</h4>
+                    <table class="demo-table fixed-layout-table" style="table-layout: fixed;">
+                        <thead>
+                            <tr><th style="width: 30%;">Фикс. колонка 30%</th><th style="width: 70%;">Фикс. колонка 70%</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ячейка с фиксированной шириной</td><td>Содержимое будет переноситься, если не влезает. При фиксированной раскладке ширина строго соблюдается.</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="table-note">✓ Ширина колонок задана явно (30% / 70%)<br>✓ Длинный текст переносится автоматически</p>
+                </div>
+
+                <div class="demo-card">
+                    <h4>table-layout: auto</h4>
+                    <table class="demo-table" style="table-layout: auto;">
+                        <thead>
+                            <tr><th>Auto колонка 1</th><th>Auto колонка 2 (ширина от контента)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Короткий текст</td><td>Очень длинный текст, который расширяет таблицу автоматически под своё содержимое, поэтому ширина подстраивается динамически</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="table-note">✓ Ширина зависит от содержимого<br>✓ Вторая колонка расширяется под длинный текст</p>
+                </div>
+            </div>
+
+            <div class="browser-support">
+                <p><strong>Поддержка браузеров:</strong> все современные браузеры полностью поддерживают HTML таблицы и свойства <code>table-layout</code>, <code>border-collapse</code>, <code>border-spacing</code>. Таблицы остаются важным инструментом для отображения структурированных данных.</p>
+            </div>
+
+            <h3 style="margin-top: 25px;">📖 CSS свойства для оформления таблиц</h3>
+            <table class="attr-table">
+                <thead>
+                    <tr><th>Свойство</th><th>Описание</th><th>Значения</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>border-collapse</code></td><td>Определяет модель границ ячеек</td><td>collapse, separate</td></tr>
+                    <tr><td><code>border-spacing</code></td><td>Расстояние между ячейками</td><td>значение (px, em)</td></tr>
+                    <tr><td><code>empty-cells</code></td><td>Отображение пустых ячеек</td><td>show, hide</td></tr>
+                    <tr><td><code>caption-side</code></td><td>Положение заголовка таблицы</td><td>top, bottom</td></tr>
+                    <tr><td><code>table-layout</code></td><td>Алгоритм расчёта ширины</td><td>auto, fixed</td></tr>
+                </tbody>
+            </table>
+
+            <div class="source-link">
+                <p><strong>Источник информации:</strong> <a href="https://developer.mozilla.org/ru/docs/Web/HTML/Element/table" target="_blank" rel="noopener noreferrer">MDN: HTML таблицы</a> | <a href="https://www.w3schools.com/html/html_tables.asp" target="_blank" rel="noopener noreferrer">W3Schools: HTML Tables</a></p>
+            </div>
+        </div>
+    </div>
+
+            <div class="ad-bottom-block">
+                <div class="ad-text">
+                    <h3>Супер распродажа!</h3>
+                    <p>Курс "Верстка на CSS Grid + Flex"</p>
+                    <p>Полный курс по современной вёрстке от экспертов-практиков</p>
+                </div>
+                <div class="ad-price">
+                    <div class="offer">-50%</div>
+                    <div class="price">1 995 ₽</div>
+                    <small><s>3990 ₽</s> экономия 50%!</small>
+                </div>
+                <button onclick="alert('Спасибо за интерес! Демо-режим лабораторной работы.')">Заказать сейчас</button>
+            </div>
+
+    <footer>
+        <p>Лабораторная №10 — Позиционирование | Вариант 6 | Страница №3: HTML Таблицы</p>
+        <p>Демонстрация: fixed, absolute, relative, float (обтекание СПРАВА), z-index, 4 колонки, рекламный блок ВНИЗУ</p>
+    </footer>
+</div>
+
+
+<button class="fixed-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'});" title="Наверх">⬆</button>
+
+</body>
+</html>

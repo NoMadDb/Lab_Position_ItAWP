@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная №10 - Вариант 6: Тег a</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+<header class="fixed-header">
+    <div class="header-container">
+        <h1>📚 HTML & CSS Лабораторная №10</h1>
+        <p>Вариант 6 | Позиционирование: fixed · relative · absolute · z-index</p>
+    </div>
+</header>
+
+<div class="main-wrapper">
+    <div class="content-container">
+        <div class="absolute-corner"><h1>Декор</h1></div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="page1.html" style="background: #e67e22;">Тег &lt;a&gt;</a></li>
+                <li><a href="page2.html">Таблицы</a></li>
+            </ul>
+        </nav>
+
+        <div class="page-content">
+            <h1 class="page-title">Тег &lt;a&gt; — Гиперссылки в HTML</h1>
+
+            <div class="four-columns-section">
+                <div class="columns-grid">
+                    <div class="column-card">
+                        <h3>Определение</h3>
+                        <p>Тег <code>&lt;a&gt;</code> — anchor, создаёт гиперссылки. С помощью атрибутов <code>href</code> или <code>name</code> задаёт переход или якорь внутри документа. Основа навигации в вебе.</p>
+                    </div>
+                    <div class="column-card">
+                        <h3>Атрибуты</h3>
+                        <p><code>href</code> — URL перехода.<br> <code>target</code> — способ открытия (_blank, _self).<br> <code>download</code> — скачивание файла.<br> <code>title</code> — подсказка при наведении.</p>
+                    </div>
+                    <div class="column-card">
+                        <h3>URL & пути</h3>
+                        <p><strong>Абсолютные</strong> (http://...), <strong>относительные</strong> (page.html). Якоря: <code>href="#section"</code>. Относительные пути строятся от текущей папки или корня сайта.</p>
+                    </div>
+                    <div class="column-card">
+                        <h3>Полезные фишки</h3>
+                        <p><code>rel="noopener noreferrer"</code> для безопасности при <code>target="_blank"</code>. Атрибут <code>tabindex</code> управляет навигацией с клавиатуры. Ссылки могут вести на почту <code>mailto:</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="figure-container">
+                <figure class="float-figure">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'%3E%3Crect width='200' height='150' fill='%23349ce4'/%3E%3Ctext x='20' y='80' fill='white' font-size='14'%3EHTML Link%3C/text%3E%3Ctext x='20' y='110' fill='white' font-size='12'%3EТег a%3C/text%3E%3C/svg%3E"
+                         alt="HTML ссылка">
+                    <figcaption>Рис. 1 — Структура гиперссылки (обтекание справа)</figcaption>
+                </figure>
+                <p><strong>Обтекание рисунка справа (по обновленному варианту).</strong> Текст плавно обходит изображение слева, создавая гармоничный и современный макет. Тег <code>&lt;a&gt;</code> поддерживает массу атрибутов: <code>accesskey</code> для горячих клавиш, <code>rel</code> для указания SEO-отношений, а также возможность создавать телефонные ссылки <code>tel:</code>.</p>
+                <p>При создании ссылок важно правильно использовать атрибут <code>target="_blank"</code> — открывать внешние ресурсы в новой вкладке, чтобы не терять пользователя на вашем сайте. Для внутренних переходов часто используют <code>target="_self"</code>.</p>
+                <p>Относительные ссылки облегчают миграцию сайта: достаточно сохранить структуру папок. Якоря (<code>#id</code>) отлично работают с длинными страницами. Кроме того, можно создавать ссылки для скачивания документов — достаточно прописать <code>download</code> и указать имя файла. Грамотное использование тега &lt;a&gt; — основа удобной навигации и доступности сайта.</p>
+                <div class="clearfix"></div>
+            </div>
+
+            <!-- Таблица атрибутов -->
+            <h3 style="margin-top: 10px;">Основные атрибуты тега &lt;a&gt;</h3>
+            <table class="attr-table">
+                <thead>
+                    <tr><th>Атрибут</th><th>Описание</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>href</td><td>Адрес ссылки (обязательный для перехода)</td><td><code>href="https://example.com"</code></td></tr>
+                    <tr><td>target</td><td>Окно загрузки документа</td><td><code>target="_blank"</code></td></tr>
+                    <tr><td>download</td><td>Предлагать скачивание, а не переход</td><td><code>download="guide.pdf"</code></td></tr>
+                    <tr><td>title</td><td>Всплывающая подсказка</td><td><code>title="Перейти на сайт"</code></td></tr>
+                    <tr><td>rel</td><td>Отношения между документами</td><td><code>rel="noopener noreferrer"</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="source-link">
+                <p><strong>Источник информации:</strong> <a href="https://www.w3schools.com/tags/att_a_target.asp" target="_blank" rel="noopener noreferrer">W3Schools: тег a</a> &nbsp;|&nbsp; <a href="#">Документация MDN</a></p>
+            </div>
+        </div>
+    </div>
+
+            <div class="ad-bottom-block">
+                <div class="ad-text">
+                    <h3>Мега-предложение!</h3>
+                    <p>Полный курс по CSS-позиционированию + Flexbox/Grid 🔹</p>
+                    <p>Видеоуроки, макеты, обратная связь — стань профи вёрстки!</p>
+                </div>
+                <div class="ad-price">
+                    <div class="price">499 ₽</div>
+                    <small>Вместо 1999 ₽</small>
+                    <div style="margin-top: 6px;">скидка 75%</div>
+                </div>
+                <button onclick="alert('Спасибо за интерес! Демо-режим лабораторной работы.')">🏆 Купить сейчас</button>
+            </div>
+            
+    <footer>
+        <p>Лабораторная работа №10 — Позиционирование в CSS | Вариант 6 | Страница №2: Тег &lt;a&gt; (обновленный макет)</p>
+    </footer>
+</div>
+
+<button class="fixed-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'});" title="Наверх">⬆</button>
+
+</body>
+</html>
